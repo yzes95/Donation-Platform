@@ -6,7 +6,7 @@
 
 [![Live Web App](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f.svg?style=for-the-badge&logo=github)](https://yzes95.github.io/Donation-Platform/)
 [![React](https://img.shields.io/badge/React-19.x-61dafb.svg?style=flat&logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.x-646cff.svg?style=flat&logo=vite)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646cff.svg?style=flat&logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.x-38b2ac.svg?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
 [![AWS Architecture](https://img.shields.io/badge/AWS-Architecture_Lab-FF9900.svg?style=flat&logo=amazon-aws)](https://yzes95.github.io/Donation-Platform/#/aws-lab)
 [![PWA](https://img.shields.io/badge/PWA-Installable-5A0FC8.svg?style=flat&logo=pwa)](https://web.dev/progressive-web-apps/)
@@ -14,6 +14,23 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 </div>
+
+---
+
+## 📌 Project Status (read this first)
+
+**Ataa is a working front-end prototype and portfolio/learning project. It is not yet a live donation service.**
+
+| Area | Actual status |
+|---|---|
+| Frontend (public, family, admin portals, i18n, PWA) | ✅ Built and deployed to GitHub Pages |
+| Data source | ⚠️ **Mock data by default** (`VITE_USE_MOCK` is `true` unless set to `false`). Families, donations and payments live in `frontend/src/data/*` and in browser memory. |
+| Payments (InstaPay, wallets, cards, Fawry, PayPal) | ⚠️ **Simulated only.** No real gateway is integrated, and no money moves. |
+| Backend ([Donation-Platform-Backend](https://github.com/yzes95/Donation-Platform-Backend)) | ⚠️ **Skeleton.** FastAPI app with `/health` and an admin test router. Models, schemas and service files exist, but the auth, families, services, donations and payments routers are still commented out (`TODO`) and `PaymentService` is an empty stub. |
+| AWS architecture | 📚 The AWS Lab **illustrates** a target design (VPC, ALB, EC2, RDS, S3, CloudWatch). Do not read it as proof that this stack is currently running in production. |
+| Real-world operation (legal registration, field verification, payouts) | ❌ Not set up. Required before accepting real donations. |
+
+The "100% transparency" and "verified families" statements below describe the **design goals and the demo data**, not an audited live operation.
 
 ---
 
@@ -27,7 +44,7 @@ In addition to humanitarian relief workflows, the platform features an **AWS Clo
 1. **Direct Family Aid**: Donors browse verified family cases and specific urgent needs (medical treatment, debt relief, rent arrears, home repairs, educational support).
 2. **Family Scope Filtering**: Support for registered family cases (such as the *Abo Nafee* and *Aboshwemy* families) alongside humanitarian assistance initiatives.
 3. **Public & Anonymous Giving**: Donors can contribute publicly or choose complete anonymity with one click.
-4. **Local & Global Payment Gateways**: Simulated checkout flows for **InstaPay**, **Vodafone Cash / Orange / Etisalat / WE**, **Visa / MasterCard / Meeza**, **Fawry**, and **PayPal**.
+4. **Local & Global Payment Gateways** (simulated, no real payments): checkout flows for **InstaPay**, **Vodafone Cash / Orange / Etisalat / WE**, **Visa / MasterCard / Meeza**, **Fawry**, and **PayPal**.
 5. **Electronic Tracking**: Every donation receives an official Reference ID (`ATAA-XXXX`) providing end-to-end transparency from pledge initiation to field delivery.
 
 ---
@@ -106,7 +123,7 @@ An educational, interactive cloud laboratory built directly into the platform to
 
 | Layer | Technology |
 |---|---|
-| **Frontend Framework** | React 19 + Vite 6 |
+| **Frontend Framework** | React 19 + Vite 8 |
 | **Routing** | React Router v7 |
 | **Styling** | Tailwind CSS v3 + Custom Design Tokens |
 | **Icons** | Lucide React |
@@ -116,7 +133,7 @@ An educational, interactive cloud laboratory built directly into the platform to
 | **Toast Notifications** | Sonner |
 | **PWA & Offline** | vite-plugin-pwa (Workbox) |
 | **Cloud Architecture** | AWS (VPC, Subnets, ALB, EC2, RDS PostgreSQL, S3, IAM, CloudWatch) |
-| **Backend Framework** | Python 3 + FastAPI (in [Donation-Platform-Backend](https://github.com/yzes95/Donation-Platform-Backend)) |
+| **Backend Framework** | Python 3 + FastAPI (in [Donation-Platform-Backend](https://github.com/yzes95/Donation-Platform-Backend)), currently a skeleton, see [Project Status](#-project-status-read-this-first) |
 
 ---
 
@@ -167,6 +184,14 @@ Donation-Platform/
 ├── package.json
 └── README.md
 ```
+
+---
+
+## 🗺️ Roadmap to a real service
+- [ ] Wire up the backend routers (auth, families, services, donations, payments) and switch `VITE_USE_MOCK=false`.
+- [ ] Integrate a real payment gateway (InstaPay/Fawry/cards) and complete the legal/registration requirements for collecting donations in Egypt (verify with a lawyer).
+- [ ] Run a small real pilot with the two documented families before any marketing.
+- [ ] Deploy and document the backend (the AWS Lab diagram is the target, not the current state).
 
 ---
 
