@@ -24,7 +24,8 @@
     "react-router-dom": "^7.18.2",
     "recharts": "^3.10.1",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "write-excel-file": "4.1.13"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.11",
