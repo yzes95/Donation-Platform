@@ -6,6 +6,7 @@ import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Spinner } from '../../components/ui/Spinner';
 import { formatCurrency } from '../../lib/formatters';
+import { downloadReportWorkbook } from '../../lib/reportWorkbook';
 import { BarChart3, Download, TrendingUp, DollarSign, Users, ShieldCheck, Cloud } from 'lucide-react';
 import {
   BarChart,
@@ -25,6 +26,7 @@ import { toast } from 'sonner';
 export function ReportsAnalyticsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -40,14 +42,32 @@ export function ReportsAnalyticsPage() {
     load();
   }, []);
 
-  const handleExport = () => {
-    toast.success('تم تصدير التقرير التحليلي المالي بصيغة Excel / CSV بنجاح');
+  const handleExport = async () => {
+    if (exporting) return;
+
+    setExporting(true);
+    try {
+      await downloadReportWorkbook(data);
+      toast.success('بدأ تنزيل تقرير لوحة المؤشرات بصيغة Excel.');
+    } catch {
+      toast.error('تعذر تنزيل تقرير Excel. حاول مرة أخرى.');
+    } finally {
+      setExporting(false);
+    }
   };
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  if (!data?.statistics || !Array.isArray(data.trends) || !Array.isArray(data.categoryDistribution)) {
+    return (
+      <div className="p-6 text-sm" role="alert">
+        تعذر تحميل بيانات التقارير. أعد تحميل الصفحة للمحاولة مرة أخرى.
       </div>
     );
   }
@@ -65,8 +85,8 @@ export function ReportsAnalyticsPage() {
         
         {/* Top Actions */}
         <div className="flex justify-end">
-          <Button variant="outline" size="sm" onClick={handleExport} icon={Download}>
-            تصدير التقرير الشامل
+          <Button variant="outline" size="sm" onClick={handleExport} icon={Download} isLoading={exporting}>
+            تنزيل تقرير Excel
           </Button>
         </div>
 
